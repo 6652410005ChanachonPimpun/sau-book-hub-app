@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import NavBarMain from "@/components/NavBarMain";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,10 +26,27 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <div
+          style={{
+            position: 'absolute',
+            top: '0.1px',
+            right: '20px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            cursor: 'pointer',
+          }}
+        >
+          <Link href="/login" className="text-2xl border border-black p-2">
+            <span>Login</span>
+          </Link>
+        </div>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+          <h1 className=" text-5xl text-center">ยินดีต้อนรับสู่ SAU-BOOK-HUB</h1>
+          <NavBarMain />
+          <br />
+          {children}
       </body>
     </html>
   );
